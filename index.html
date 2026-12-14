@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NEXUS GAMING | بازی آنلاین</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Tahoma,Arial,sans-serif;background:#0b1020;color:#f4f7ff}
+header{padding:24px 7%;display:flex;justify-content:space-between;align-items:center;background:#111a31;border-bottom:1px solid #263454}
+.logo{font-size:25px;font-weight:bold;color:#68e1fd}nav a{color:#dce6ff;text-decoration:none;margin:0 10px}
+.hero{text-align:center;padding:65px 20px;background:radial-gradient(circle at top,#243d72,#0b1020 65%)}
+.hero h1{font-size:clamp(32px,6vw,58px);margin:0 0 14px}.hero span{color:#68e1fd}.hero p{color:#c2cce3;line-height:2}
+.wrap{max-width:1100px;margin:auto;padding:30px 18px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.card{background:#151f38;border:1px solid #2b3a5d;border-radius:16px;padding:20px;box-shadow:0 10px 25px #0003}
+.card h3{margin-top:0;color:#8eeaff}.card p{color:#c2cce3;line-height:1.8;min-height:48px}
+button{border:0;border-radius:10px;padding:11px 17px;background:#28c5e5;color:#07111f;font-weight:bold;cursor:pointer}
+button:hover{background:#7ceaff}.gamebox{margin-top:22px;min-height:150px;text-align:center}
+input{padding:10px;border-radius:8px;border:1px solid #526486;background:#0b1020;color:white;width:100px;text-align:center}
+#message{color:#8eeaff;font-weight:bold;margin:14px}
+footer{text-align:center;padding:25px;color:#8d9ab6;border-top:1px solid #263454}
+</style>
+</head>
+<body>
+<header><div class="logo">NEXUS GAMING</div><nav><a href="#games">بازی‌ها</a><a href="#about">درباره ما</a></nav></header>
+<section class="hero"><h1>به دنیای <span>NEXUS</span> خوش آمدی!</h1><p>بازی کن، رکورد بزن و از لحظه‌هات لذت ببر.<br>همه بازی‌ها همین‌جا و داخل مرورگر اجرا می‌شن.</p><a href="#games"><button>شروع بازی</button></a></section>
+<main class="wrap" id="games"><h2>🎮 بازی‌های آنلاین</h2><div class="games">
+<article class="card"><h3>🔢 حدس عدد</h3><p>یک عدد بین ۱ تا ۲۰ حدس بزن.</p><button onclick="showGame('guess')">بازی کن</button></article>
+<article class="card"><h3>✊ سنگ، کاغذ، قیچی</h3><p>با کامپیوتر رقابت کن.</p><button onclick="showGame('rps')">بازی کن</button></article>
+<article class="card"><h3>⚡ سرعت واکنش</h3><p>وقتی رنگ سبز شد، سریع کلیک کن!</p><button onclick="showGame('reaction')">بازی کن</button></article>
+<article class="card"><h3>🖱️ کلیکر</h3><p>در ۱۰ ثانیه تا می‌تونی کلیک کن.</p><button onclick="showGame('clicker')">بازی کن</button></article>
+</div><section class="card gamebox" id="gamebox"><h3>یکی از بازی‌ها رو انتخاب کن!</h3><div id="play"></div><div id="message"></div></section>
+<section id="about"><h2>درباره NEXUS</h2><p style="color:#c2cce3;line-height:2">NEXUS GAMING یک مجموعه بازی ساده و رایگان برای سرگرمی در مرورگر است. برای اجرای بازی‌ها نیازی به نصب برنامه نیست.</p></section></main>
+<footer>© 2026 NEXUS GAMING — ساخته شده برای عاشقان بازی 🎮</footer>
+<script>
+const play=document.getElementById('play'),msg=document.getElementById('message');let secret,score,timer,start;
+function showGame(g){msg.textContent='';play.innerHTML='';
+if(g==='guess'){secret=Math.floor(Math.random()*20)+1;play.innerHTML='<p>عدد بین ۱ تا ۲۰:</p><input id="guessInput" type="number" min="1" max="20"><button onclick="guess()">حدس بزن</button>'; }
+if(g==='rps'){play.innerHTML=['سنگ','کاغذ','قیچی'].map(x=>`<button onclick="rps('${x}')">${x}</button>`).join(' ')}
+if(g==='reaction'){play.innerHTML='<button id="react" style="background:#526486;color:white" onclick="reactClick()">شروع کن</button>';start=null;window.reactReady=false;document.getElementById('react').onclick=beginReaction}
+if(g==='clicker'){play.innerHTML='<p>۱۰ ثانیه فرصت داری!</p><button id="clickBtn" disabled onclick="score++;msg.textContent=score+'+' کلیک'">کلیک!</button><button onclick="startClicker()">شروع</button>';score=0}
+}
+function guess(){let n=Number(document.getElementById('guessInput').value);msg.textContent=n===secret?'آفرین! درست حدس زدی 🎉':n<secret?'بالاتر حدس بزن':'پایین‌تر حدس بزن'}
+function rps(u){let a=['سنگ','کاغذ','قیچی'][Math.floor(Math.random()*3)],w=u===a?'مساوی':((u==='سنگ'&&a==='قیچی')||(u==='کاغذ'&&a==='سنگ')||(u==='قیچی'&&a==='کاغذ'))?'تو بردی!':'کامپیوتر برد!';msg.textContent='کامپیوتر: '+a+' — '+w}
+function beginReaction(){let b=document.getElementById('react');b.disabled=true;b.textContent='صبر کن...';b.style.background='#b34b57';setTimeout(()=>{if(!document.getElementById('react'))return;b.disabled=false;b.textContent='حالا کلیک کن!';b.style.background='#28c76f';start=Date.now()},1000+Math.random()*3000)}
+function reactClick(){if(start){msg.textContent='زمان واکنش تو: '+(Date.now()-start)+' میلی‌ثانیه';start=null}}
+function startClicker(){score=0;let b=document.getElementById('clickBtn');b.disabled=false;msg.textContent='شروع!';timer=10;let t=setInterval(()=>{timer--;if(timer<=0){clearInterval(t);b.disabled=true;msg.textContent='تمام شد! امتیاز تو: '+score}},1000)}
+</script>
+</body></html>
